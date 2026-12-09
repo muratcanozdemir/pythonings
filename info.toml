@@ -1,0 +1,476 @@
+[[exercises]]
+topic = "00_intro"
+name = "intro1"
+hint = """
+An f-string substitutes variables written inside braces: f"... {name} ...".
+"""
+
+[[exercises]]
+topic = "01_iterators"
+name = "itertools1"
+hint = """
+product(range(n + 1), repeat=3) yields every triple. Filter it in a list comprehension.
+"""
+
+[[exercises]]
+topic = "01_iterators"
+name = "itertools2"
+hint = """
+itertools.batched(iterable, n) yields tuples of up to n items.
+"""
+
+[[exercises]]
+topic = "01_iterators"
+name = "itertools3"
+hint = """
+pairwise("abc") yields ("a", "b") and ("b", "c"). accumulate takes a two-argument function.
+"""
+
+[[exercises]]
+topic = "02_collections"
+name = "counter1"
+hint = """
+Counter(iterable) does the counting, and it has a most_common method.
+"""
+
+[[exercises]]
+topic = "02_collections"
+name = "defaultdict1"
+hint = """
+defaultdict(list) creates a new empty list the first time a key is used.
+"""
+
+[[exercises]]
+topic = "02_collections"
+name = "deque1"
+hint = """
+deque(maxlen=size) drops items from the opposite end once it is full.
+"""
+
+[[exercises]]
+topic = "03_context_managers"
+name = "context1"
+hint = """
+with open(path, encoding="utf-8") as file: ...
+"""
+
+[[exercises]]
+topic = "03_context_managers"
+name = "context2"
+hint = """
+An exception in the with block is raised at the yield. Put the clean-up in a finally clause.
+"""
+
+[[exercises]]
+topic = "03_context_managers"
+name = "context3"
+hint = """
+Implement __enter__ and __exit__. __exit__ receives None three times on success, and returning a falsy value lets exceptions propagate.
+"""
+
+[[exercises]]
+topic = "04_functools"
+name = "cache1"
+hint = """
+A single decorator line is enough.
+"""
+
+[[exercises]]
+topic = "04_functools"
+name = "partial1"
+hint = """
+square = partial(power, exponent=2)
+"""
+
+[[exercises]]
+topic = "04_functools"
+name = "singledispatch1"
+hint = """
+Decorate the fallback with @singledispatch, then register one function per annotated type.
+"""
+
+[[exercises]]
+topic = "04_functools"
+name = "cachedproperty1"
+hint = """
+functools has a decorator that is a drop-in replacement for property here.
+"""
+
+[[exercises]]
+topic = "05_pathlib"
+name = "pathlib1"
+hint = """
+Path.rglob("*.py") searches recursively. sorted() turns it into an ordered list.
+"""
+
+[[exercises]]
+topic = "05_pathlib"
+name = "pathlib2"
+hint = """
+Path has with_suffix, read_text and write_text.
+"""
+
+[[exercises]]
+topic = "06_comprehensions"
+name = "comprehensions1"
+hint = """
+[...], {...} and {k: v ...} build lists, sets and dicts. Nested for clauses read left to right.
+"""
+
+[[exercises]]
+topic = "06_comprehensions"
+name = "unpacking1"
+hint = """
+first, *middle, last = items. For dicts, a | b or {**a, **b}.
+"""
+
+[[exercises]]
+topic = "06_comprehensions"
+name = "walrus1"
+hint = """
+[number for line in lines if (number := parse(line)) is not None]
+"""
+
+[[exercises]]
+topic = "07_generators"
+name = "generators1"
+hint = """
+Loop over itertools.count(2) and yield each prime as you find it.
+"""
+
+[[exercises]]
+topic = "07_generators"
+name = "generators2"
+hint = """
+yield from flatten(item) passes through everything the recursive call produces.
+"""
+
+[[exercises]]
+topic = "07_generators"
+name = "generators3"
+hint = """
+Generator expressions (round brackets) are lazy. islice takes the first n items of any iterator.
+"""
+
+[[exercises]]
+topic = "08_decorators"
+name = "decorators1"
+hint = """
+Define an inner function taking *args and **kwargs, decorate it with functools.wraps, and measure with time.perf_counter.
+"""
+
+[[exercises]]
+topic = "08_decorators"
+name = "decorators2"
+hint = """
+Loop `times` times, `return` inside try, and re-raise with a bare `raise` on the final attempt.
+"""
+
+[[exercises]]
+topic = "08_decorators"
+name = "decorators3"
+hint = """
+A decorator is just a function that receives a function. It may return the very same object.
+"""
+
+[[exercises]]
+topic = "quizzes"
+name = "quiz1"
+hint = """
+yield from line.lower().split() gives you the stream; Counter accepts any iterable.
+"""
+
+[[exercises]]
+topic = "09_gotchas"
+name = "gotchas1"
+hint = """
+Default to None and create the list inside the function. Mind that an empty list passed in is falsy.
+"""
+
+[[exercises]]
+topic = "09_gotchas"
+name = "gotchas2"
+hint = """
+self.created += 1 creates an instance attribute. Assign to the class instead, and create items in __init__.
+"""
+
+[[exercises]]
+topic = "09_gotchas"
+name = "gotchas3"
+hint = """
+copy.deepcopy copies nested containers too.
+"""
+
+[[exercises]]
+topic = "09_gotchas"
+name = "gotchas4"
+hint = """
+A default argument is evaluated when the lambda is created. functools.partial works too.
+"""
+
+[[exercises]]
+topic = "09_gotchas"
+name = "gotchas5"
+hint = """
+Build Decimals directly from the strings, then quantize with rounding=ROUND_HALF_UP.
+"""
+
+[[exercises]]
+topic = "10_data_model"
+name = "datamodel1"
+hint = """
+Define __eq__ (returning NotImplemented for foreign types), __hash__ over the same fields, and __repr__.
+"""
+
+[[exercises]]
+topic = "10_data_model"
+name = "datamodel2"
+hint = """
+Sequence needs __getitem__ and __len__ and derives the rest. __getitem__ receives a slice object for deck[1:].
+"""
+
+[[exercises]]
+topic = "10_data_model"
+name = "descriptors1"
+hint = """
+Implement __set_name__, __get__ and __set__. Store the value on the instance under a different name.
+"""
+
+[[exercises]]
+topic = "10_data_model"
+name = "slots1"
+hint = """
+__slots__ is a class attribute listing the attribute names.
+"""
+
+[[exercises]]
+topic = "11_inheritance_di"
+name = "mro1"
+hint = """
+super() means "the next class in the MRO", not "my parent". Print App.__mro__ to see the order.
+"""
+
+[[exercises]]
+topic = "11_inheritance_di"
+name = "di1"
+hint = """
+A protocol with a __call__ method describes a callable. Store the fetcher in __init__.
+"""
+
+[[exercises]]
+topic = "12_dataclasses_enums"
+name = "dataclasses1"
+hint = """
+Mutable defaults need field(default_factory=list).
+"""
+
+[[exercises]]
+topic = "12_dataclasses_enums"
+name = "dataclasses2"
+hint = """
+@dataclass(frozen=True, order=True, slots=True), validate in __post_init__, and copy with dataclasses.replace.
+"""
+
+[[exercises]]
+topic = "12_dataclasses_enums"
+name = "enums1"
+hint = """
+auto() gives lower-cased names in a StrEnum and distinct bits in a Flag. `a in b` tests that all bits of a are set.
+"""
+
+[[exercises]]
+topic = "13_pattern_matching"
+name = "match1"
+hint = """
+case ("say", first, *rest) requires at least one word. A mapping pattern ignores extra keys.
+"""
+
+[[exercises]]
+topic = "13_pattern_matching"
+name = "match2"
+hint = """
+Dataclasses support positional class patterns: case BinOp("+", left, right). Add `if` after a pattern for a guard.
+"""
+
+[[exercises]]
+topic = "quizzes"
+name = "quiz2"
+hint = """
+Reuse what you know: Sequence needs __getitem__ and __len__, and sum() can map a match-based helper over self.
+"""
+
+[[exercises]]
+topic = "14_typing"
+name = "typing1"
+hint = """
+Iterable comes from collections.abc. "Maybe nothing" is written str | None, and an empty dict needs its own annotation.
+"""
+
+[[exercises]]
+topic = "14_typing"
+name = "generics1"
+hint = """
+def first[T](items: Sequence[T]) -> T, class Stack[T], and Stack[int]() when creating one.
+"""
+
+[[exercises]]
+topic = "14_typing"
+name = "protocols1"
+hint = """
+Decorate a Protocol subclass with @runtime_checkable, then isinstance works with it.
+"""
+
+[[exercises]]
+topic = "14_typing"
+name = "narrowing1"
+hint = """
+Tea costs 2. In the final `case _:` call assert_never(drink), and return plain int.
+"""
+
+[[exercises]]
+topic = "15_errors"
+name = "errors1"
+hint = """
+Catch only KeyError and ValueError, then raise ConfigError(...) from error.
+"""
+
+[[exercises]]
+topic = "15_errors"
+name = "errors2"
+hint = """
+Collect the errors in a loop and raise ExceptionGroup("...", errors). In except*, the caught object is a group.
+"""
+
+[[exercises]]
+topic = "15_errors"
+name = "errors3"
+hint = """
+enumerate(lines, start=1), error.add_note(...), then a bare raise.
+"""
+
+[[exercises]]
+topic = "16_logging"
+name = "logging1"
+hint = """
+logger.exception(...) logs at ERROR and includes the traceback. To step through a failure, put breakpoint() before it and run the file yourself.
+"""
+
+[[exercises]]
+topic = "16_logging"
+name = "logging2"
+hint = """
+logger = logging.getLogger(__name__), then logger.info("processing %s", items).
+"""
+
+[[exercises]]
+topic = "17_concurrency"
+name = "subprocess1"
+hint = """
+subprocess.run(..., capture_output=True, text=True, check=True) inside ThreadPoolExecutor.map, which preserves order.
+"""
+
+[[exercises]]
+topic = "17_concurrency"
+name = "threads1"
+hint = """
+Create a threading.Lock in __init__ and hold it with `with` around the whole read-modify-write.
+"""
+
+[[exercises]]
+topic = "17_concurrency"
+name = "threads2"
+hint = """
+Map each future from pool.submit back to its URL, loop over as_completed, and check future.exception().
+"""
+
+[[exercises]]
+topic = "18_asyncio"
+name = "asyncio1"
+hint = """
+asyncio.gather takes awaitables as separate arguments and returns results in argument order.
+"""
+
+[[exercises]]
+topic = "18_asyncio"
+name = "asyncio2"
+hint = """
+Create the tasks inside `async with asyncio.TaskGroup()`, and read task.result() after the block.
+"""
+
+[[exercises]]
+topic = "18_asyncio"
+name = "asyncio3"
+hint = """
+async with asyncio.timeout(seconds) raises TimeoutError after cancelling what runs inside.
+"""
+
+[[exercises]]
+topic = "18_asyncio"
+name = "asyncio4"
+hint = """
+Wrap each job in a coroutine that holds an asyncio.Semaphore(limit) while awaiting it.
+"""
+
+[[exercises]]
+topic = "18_asyncio"
+name = "asyncio5"
+hint = """
+asyncio.to_thread(function, argument) returns an awaitable; gather them.
+"""
+
+[[exercises]]
+topic = "19_performance"
+name = "bisect1"
+hint = """
+insort inserts; bisect_right(breakpoints, score) gives an index into "FDCBA".
+"""
+
+[[exercises]]
+topic = "19_performance"
+name = "memoryview1"
+hint = """
+memoryview(data)[a:b] shares memory, and assigning to view[:] writes through to the buffer.
+"""
+
+[[exercises]]
+topic = "19_performance"
+name = "heapq1"
+hint = """
+heapq has merge and nlargest.
+"""
+
+[[exercises]]
+topic = "19_performance"
+name = "sets1"
+hint = """
+Build set(b) once. dict.fromkeys(a) removes duplicates while keeping order.
+"""
+
+[[exercises]]
+topic = "20_modern"
+name = "tstrings1"
+hint = """
+Iterating a Template yields str and Interpolation objects. Apply convert() and format(), then html.escape.
+"""
+
+[[exercises]]
+topic = "20_modern"
+name = "annotations1"
+hint = """
+annotationlib.get_annotations accepts a format argument; one of the formats returns strings.
+"""
+
+[[exercises]]
+topic = "20_modern"
+name = "tomllib1"
+hint = """
+tomllib.load needs a file opened in binary mode.
+"""
+
+[[exercises]]
+topic = "quizzes"
+name = "quiz3"
+hint = """
+A semaphore bounds concurrency, a TaskGroup supervises, and each task catches only OSError itself.
+"""
+

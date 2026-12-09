@@ -1,61 +1,51 @@
-# Zingling style, bite pieces of Python's off-the-beaten path exercises
-Ever wondered why Rust guys have zingling, but no real Python version?
-Welcome.
+# pythonings
 
-# List as Problem Statements
-## Efficient Iteration:
-Fix code that uses verbose or inefficient nested loops by leveraging itertools for concise, fast combinatorics.
+[Rustlings](https://github.com/rust-lang/rustlings) and
+[Ziglings](https://codeberg.org/ziglings/exercises/) style exercises for advanced
+Python: small broken programs that you fix, one at a time, while the checks run
+as you save.
 
-## Pythonic Counting:
-Refactor manual dictionary counting to use collections.Counter or defaultdict for idiomatic and robust frequency analysis.
+**Documentation:** <https://muratcanozdemir.github.io/pythonings/>
 
-## Resource Safety:
-Replace error-prone manual try/finally resource handling with a context manager using contextlib or custom with-blocks.
+## Start
 
-## Functional Power-ups:
-Add performance and clarity by using functools.lru_cache for memoization, partial for API ergonomics, and reduce for aggregation.
+Install [uv](https://docs.astral.sh/uv/getting-started/installation/), then:
 
-## Modern File Paths:
-Convert brittle os.path and string manipulation into robust, readable pathlib.Path idioms.
-
-## Safe Concurrency and Subprocesses:
-Fix blocking or unsafe thread/process spawning using subprocess.run and concurrent.futures for safe, parallel execution and error handling.
-
-## Comprehensions & Unpacking:
-Refactor verbose loops and awkward unpacking into idiomatic list/set/dict comprehensions and advanced tuple unpacking.
-
-## Fast Data Structures:
-Improve slow search or copy logic by using bisect for sorted lists and memoryview for zero-copy buffer manipulation.
-
-## Decorators & Generators:
-Replace repetitive or clunky code with clear decorators and properly designed generator pipelines.
-
-## Serious Debugging:
-Swap print-debugging and exception swallowing for structured logging, effective traceback usage, and interactive debugging with pdb.
-
-## Pitfalls & Gotchas:
-Identify and fix real-world anti-patterns: mutable default args, reference aliasing, class-vs-instance variable confusion.
-
-## Multiple Inheritance & Dependency Injection:
-Refactor diamond inheritance and tight-coupling into correct MRO usage and dependency-injected, testable classes.
-
-# How to use this repo
-## Install uv
-```
-curl -LsSf https://astral.sh/uv/install.sh | sh
-```
-or for Windows:
-```
-powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
+```bash
+git clone https://github.com/muratcanozdemir/pythonings.git
+cd pythonings
+uv run pythonings
 ```
 
-These should run without asking for admin credentials, so you're covered. 
+uv fetches Python 3.14 if you do not have it. In watch mode, type `h` for a hint,
+`n` for the next exercise and `q` to quit, each followed by Enter.
 
-If you want to pin Python 3.12 just like under .python-version yourself, or just go into deep dev mode, install it for yourself:
-`uv python install "3.12" --project pythonings --managed-python`
+| Command | What it does |
+|---|---|
+| `uv run pythonings` | watch the current exercise |
+| `uv run pythonings list` | show progress |
+| `uv run pythonings run <name>` | check one exercise |
+| `uv run pythonings hint <name>` | get a hint |
+| `uv run pythonings solution <name>` | compare, once yours passes |
+| `uv run pythonings reset <name>` | start an exercise over |
 
-## Run tests using uv run
+## What is inside
+
+68 exercises: iterators, collections, context managers, functools, pathlib,
+comprehensions, generators, decorators, classic gotchas, the data model,
+dependency injection, dataclasses, pattern matching, typing, exceptions,
+logging, threads, asyncio, performance, Python 3.14 features and three quizzes.
+
+## Developing
+
+```bash
+uv run pytest          # every exercise fails as shipped, every solution passes
+uv run ruff check
+mdbook serve docs      # the book
 ```
-uv run --with '.[dev]' pytest
-```
-Work until all you see is green.
+
+See [Contributing exercises](docs/src/contributing.md).
+
+## License
+
+[MIT](LICENSE)
